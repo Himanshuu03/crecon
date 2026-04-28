@@ -1,0 +1,233 @@
+/* Calendar Layout */
+.calendar-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-color);
+  background-image: radial-gradient(circle at top left, rgba(138, 43, 226, 0.05) 0%, transparent 50%),
+                    radial-gradient(circle at bottom right, rgba(0, 255, 255, 0.05) 0%, transparent 50%);
+  overflow: hidden;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+}
+
+.calendar-container {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Nav */
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
+}
+
+.current-month {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin: 0;
+  min-width: 250px;
+  text-align: center;
+}
+
+/* Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.weekday-header {
+  text-align: center;
+  font-weight: bold;
+  color: var(--text-secondary);
+  padding-bottom: 1rem;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.calendar-cell {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  aspect-ratio: 1; /* Make them squares */
+  min-height: 100px;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.calendar-cell.empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+
+.calendar-cell:not(.empty):hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cell-date {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.calendar-cell.today {
+  border-color: var(--accent-cyan);
+  box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+.calendar-cell.today .cell-date {
+  color: var(--accent-cyan);
+  font-weight: bold;
+}
+
+.cell-events {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Scrollbar for cell events */
+.cell-events::-webkit-scrollbar {
+  width: 4px;
+}
+.cell-events::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 2px;
+}
+
+/* Badges */
+.event-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.4);
+  border-left: 2px solid transparent;
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-badge.platform-youtube { border-left-color: #ff0000; }
+.event-badge.platform-tiktok { border-left-color: #00ffff; }
+.event-badge.platform-instagram { border-left-color: #ff00ff; }
+.event-badge.platform-twitter { border-left-color: #ffffff; }
+
+.event-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Modal specific scheduled items */
+.existing-events {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.scheduled-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.8rem;
+  border-radius: 8px;
+  border-left: 3px solid transparent;
+}
+
+.scheduled-item.platform-youtube { border-left-color: #ff0000; }
+.scheduled-item.platform-tiktok { border-left-color: #00ffff; }
+.scheduled-item.platform-instagram { border-left-color: #ff00ff; }
+.scheduled-item.platform-twitter { border-left-color: #ffffff; }
+
+/* Responsive Grid */
+@media (max-width: 768px) {
+  .calendar-container {
+    padding: 1rem;
+  }
+  
+  .calendar-grid {
+    gap: 0.3rem;
+  }
+
+  .weekday-header {
+    font-size: 0.8rem;
+  }
+
+  .calendar-cell {
+    padding: 0.3rem;
+    min-height: 80px;
+  }
+
+  .cell-date {
+    font-size: 1rem;
+  }
+
+  .event-title {
+    display: none; /* Hide text on mobile, just show icon */
+  }
+
+  .event-badge {
+    padding: 0.2rem;
+    justify-content: center;
+  }
+}
