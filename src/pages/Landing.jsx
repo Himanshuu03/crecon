@@ -8,7 +8,9 @@ function Landing() {
       <div className="container">
         {/* Navbar */}
         <nav className="navbar">
-          <div className="logo gradient-text">Crecon.</div>
+          <div className="logo" style={{ color: 'var(--text-primary)' }}>
+            <span className="gradient-text">Cre</span>ator <span className="gradient-text">Con</span>nect.
+          </div>
           <Link to="/builder" className="btn-primary" style={{ padding: '0.6rem 1.5rem', fontSize: '1rem', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             Get Started <ArrowRight size={18} />
           </Link>
