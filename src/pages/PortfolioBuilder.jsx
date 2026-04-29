@@ -95,8 +95,8 @@ function PortfolioBuilder() {
       {/* Sidebar Editor */}
       <div className="builder-sidebar">
         <div className="builder-header">
-          <Link to="/" className="back-link">
-            <ArrowLeft size={20} /> Back
+          <Link to="/dashboard" className="back-link">
+            <ArrowLeft size={20} /> Dashboard
           </Link>
           <h2>Portfolio Builder</h2>
         </div>

@@ -10,8 +10,10 @@ export const DataProvider = ({ children }) => {
     { id: 4, title: 'My editing hotkeys', content: 'Carousel post showing my top 5 Premiere Pro hotkeys.', platform: 'instagram', status: 'scripting', date: '' }
   ]);
 
+  const [creatorProfile, setCreatorProfile] = useState(null);
+
   return (
-    <DataContext.Provider value={{ ideas, setIdeas }}>
+    <DataContext.Provider value={{ ideas, setIdeas, creatorProfile, setCreatorProfile }}>
       {children}
     </DataContext.Provider>
   );

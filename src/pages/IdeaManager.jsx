@@ -74,8 +74,8 @@ function IdeaManager() {
       {/* Header */}
       <header className="ideas-header">
         <div className="header-left">
-          <Link to="/" className="back-link">
-            <ArrowLeft size={20} /> Home
+          <Link to="/dashboard" className="back-link">
+            <ArrowLeft size={20} /> Dashboard
           </Link>
           <h1 className="header-title">Idea Manager</h1>
         </div>

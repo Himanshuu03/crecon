@@ -60,8 +60,8 @@ function ContentCalendar() {
       {/* Header */}
       <header className="calendar-header">
         <div className="header-left">
-          <Link to="/" className="back-link">
-            <ArrowLeft size={20} /> Home
+          <Link to="/dashboard" className="back-link">
+            <ArrowLeft size={20} /> Dashboard
           </Link>
           <h1 className="header-title">Content Calendar</h1>
         </div>
